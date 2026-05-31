@@ -1,0 +1,106 @@
+<!-- Quick Test Page to Verify Frontend Works -->
+<!doctype html>
+<html>
+  <head>
+    <title>FarmerHub - Quick Test</title>
+    <style>
+      body {
+        font-family: Arial;
+        margin: 20px;
+        background: #f0f0f0;
+      }
+      .test {
+        margin: 10px 0;
+        padding: 10px;
+        background: white;
+        border-radius: 5px;
+      }
+      .pass {
+        border-left: 5px solid green;
+      }
+      .fail {
+        border-left: 5px solid red;
+      }
+      h1 {
+        color: #2ecc71;
+      }
+      code {
+        background: #f0f0f0;
+        padding: 2px 5px;
+        border-radius: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>🌾 FarmerHub Marketplace - Diagnostic Test</h1>
+
+    <div id="results"></div>
+
+    <script>
+      const resultsDiv = document.getElementById("results");
+
+      function addTest(name, passed, details) {
+        const div = document.createElement("div");
+        div.className = `test ${passed ? "pass" : "fail"}`;
+        div.innerHTML = `
+                <strong>${passed ? "✓" : "✗"} ${name}</strong>
+                ${details ? `<br><small>${details}</small>` : ""}
+            `;
+        resultsDiv.appendChild(div);
+      }
+
+      // Test 1: XML File exists
+      fetch("farmer_marketplace.xml")
+        .then((r) => {
+          addTest("XML File Load", r.ok, `Status: ${r.status}`);
+          return r.text();
+        })
+        .then((xmlText) => {
+          // Test 2: XML is valid
+          const parser = new DOMParser();
+          const xmlData = parser.parseFromString(xmlText, "text/xml");
+          const isValid = !xmlData.getElementsByTagName("parsererror").length;
+          addTest("XML Parsing", isValid, `Size: ${xmlText.length} characters`);
+
+          // Test 3: Contains farms
+          const farmers = xmlData.getElementsByTagName("farmer").length;
+          addTest("Farmers Found", farmers > 0, `Found ${farmers} farmers`);
+
+          // Test 4: Contains products
+          const products = xmlData.getElementsByTagName("product").length;
+          addTest("Products Found", products > 0, `Found ${products} products`);
+
+          // Test 5: Products have prices
+          const firstProduct = xmlData.getElementsByTagName("product")[0];
+          const hasPrice =
+            firstProduct?.getElementsByTagName("finalPrice").length > 0;
+          addTest("Product Pricing", hasPrice, "Price data found");
+
+          // Test 6: Contains orders
+          const orders = xmlData.getElementsByTagName("order").length;
+          addTest("Orders Found", orders > 0, `Found ${orders} orders`);
+        })
+        .catch((error) => {
+          addTest("XML File Load", false, error.message);
+        });
+
+      // Test 7: JavaScript loads
+      setTimeout(() => {
+        const pageLoaded = typeof window !== "undefined";
+        addTest("Page Loaded", pageLoaded, "DOM ready");
+      }, 500);
+
+      // Test 8: Check if index.html loads
+      fetch("index.html?_=" + Date.now())
+        .then((r) => addTest("Frontend Loads", r.ok, `Status: ${r.status}`))
+        .catch((e) => addTest("Frontend Loads", false, e.message));
+    </script>
+
+    <hr />
+    <h2>Quick Actions:</h2>
+    <ul>
+      <li><a href="index.html">🚀 Open Main Application</a></li>
+      <li><code>localhost:8000</code> - Server is running</li>
+    </ul>
+  </body>
+</html>

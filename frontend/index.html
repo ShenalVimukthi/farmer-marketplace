@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Farmer Marketplace - Direct Farm to Home</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Navigation Header -->
+    <header class="navbar">
+      <div class="container">
+        <div class="navbar-brand">
+          <div class="logo">
+            <span class="logo-icon">🌾</span>
+            <span class="logo-text">FarmerHub Marketplace</span>
+          </div>
+        </div>
+        <nav class="navbar-menu">
+          <button class="nav-btn active" data-section="home">Home</button>
+          <button class="nav-btn" data-section="farmers">Farmers</button>
+          <button class="nav-btn" data-section="orders">Orders</button>
+        </nav>
+        <div class="cart-icon" onclick="showCart()" style="cursor: pointer">
+          <span>🛒</span>
+          <span class="cart-count">0</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="section hero-section active">
+      <div class="hero-content">
+        <h1>Direct From Farm to Your Table</h1>
+        <p>Fresh, Organic, Sustainable - Supporting Indian Farmers</p>
+      </div>
+
+      <!-- Universal Search Bar -->
+      <div class="container">
+        <div class="universal-search-bar">
+          <div class="search-group">
+            <input
+              type="text"
+              id="universalSearchBox"
+              placeholder="🔍 Search products, farmers, orders..."
+              onkeyup="performUniversalSearch()"
+            />
+            <button
+              class="btn btn-secondary btn-small"
+              onclick="clearUniversalSearch()"
+            >
+              Clear
+            </button>
+          </div>
+          <div id="searchResults"></div>
+        </div>
+      </div>
+
+      <!-- Filter Bar on Home -->
+      <div class="container">
+        <div class="filter-bar">
+          <div class="filter-group">
+            <label for="categoryFilter">Category:</label>
+            <select id="categoryFilter" onchange="filterProducts()">
+              <option value="">All Categories</option>
+              <option value="CAT001">Vegetables</option>
+              <option value="CAT002">Fruits</option>
+              <option value="CAT003">Spices & Herbs</option>
+              <option value="CAT004">Grains & Pulses</option>
+              <option value="CAT005">Dairy & Poultry</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="organicFilter">Organic Only:</label>
+            <input
+              type="checkbox"
+              id="organicFilter"
+              onchange="filterProducts()"
+            />
+          </div>
+
+          <div class="filter-group">
+            <label for="priceFilter">Max Price (Rs):</label>
+            <input
+              type="number"
+              id="priceFilter"
+              placeholder="1000"
+              onchange="filterProducts()"
+            />
+          </div>
+
+          <button class="btn btn-secondary" onclick="resetFilters()">
+            Reset
+          </button>
+        </div>
+
+        <!-- Products Grid on Home -->
+        <div id="productsGrid" class="products-grid" style="margin-top: 30px">
+          <!-- Products will be loaded here dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Farmers Section -->
+    <section id="farmers" class="section farmers-section">
+      <div class="container">
+        <h2 class="section-title">Meet Our Farmers</h2>
+        <p class="section-subtitle">
+          Supporting sustainable agriculture and rural communities
+        </p>
+
+        <div id="farmersGrid" class="farmers-grid">
+          <!-- Farmers will be loaded here dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Orders Section -->
+    <section id="orders" class="section orders-section">
+      <div class="container">
+        <h2 class="section-title">Recent Orders & Deliveries</h2>
+
+        <div class="orders-container">
+          <div class="orders-sidebar">
+            <h3>Filter Orders</h3>
+            <div class="filter-group">
+              <label for="statusFilter">Status:</label>
+              <select id="statusFilter" onchange="filterOrders()">
+                <option value="">All Orders</option>
+                <option value="Delivered">Delivered</option>
+                <option value="Dispatched">Dispatched</option>
+                <option value="Processing">Processing</option>
+                <option value="In Transit">In Transit</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="ordersList" class="orders-list">
+            <!-- Orders will be loaded here dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="section stats-section">
+      <div class="container">
+        <h2 class="section-title">Marketplace Statistics</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">👨‍🌾</div>
+            <div class="stat-number" id="farmerCount">0</div>
+            <div class="stat-label">Active Farmers</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🥬</div>
+            <div class="stat-number" id="productCount">0</div>
+            <div class="stat-label">Products Available</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">📦</div>
+            <div class="stat-number" id="orderCount">0</div>
+            <div class="stat-label">Orders Processed</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">⭐</div>
+            <div class="stat-number" id="avgRating">0</div>
+            <div class="stat-label">Avg Rating</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modal for Product Details -->
+    <div id="productModal" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <div id="modalBody">
+          <!-- Product details will be loaded here -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal for Order Details -->
+    <div id="orderModal" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closeOrderModal()">&times;</span>
+        <div id="orderModalBody">
+          <!-- Order details will be loaded here -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal for Shopping Cart -->
+    <div id="cartModal" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closeCart()">&times;</span>
+        <div id="cartModalBody">
+          <!-- Cart items will be loaded here -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h4>About FarmerHub</h4>
+            <p>
+              Connecting farmers directly with conscious consumers, promoting
+              sustainable agriculture and fair trade practices.
+            </p>
+          </div>
+          <div class="footer-section">
+            <h4>Quick Links</h4>
+            <ul>
+              <li>
+                <a href="#home" onclick="navigateToSection('home')">Shop</a>
+              </li>
+              <li>
+                <a href="#farmers" onclick="navigateToSection('farmers')"
+                  >Farmers</a
+                >
+              </li>
+              <li>
+                <a href="#orders" onclick="navigateToSection('orders')"
+                  >Orders</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>Contact</h4>
+            <p>Email: support@farmerhub.com</p>
+            <p>Phone: +94-XXX-XXX-XXXX</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>
+            &copy; 2026 FarmerHub Marketplace. All rights reserved. | Advanced
+            Database Management Systems Project
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

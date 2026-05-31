@@ -1,0 +1,683 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Online Farmer Product Marketplace XML Database
+  Domain: Agricultural E-commerce
+  Purpose: Direct-to-customer farmer product sales and order management
+  Author: University ADMS Assignment
+  Created: 2026-05-28
+-->
+<farmerMarketplace xmlns:fm="http://farmer-marketplace.local/schema">
+  
+  <!-- ============================================
+       FARMERS SECTION
+       Represents agricultural producers in the system
+       ============================================ -->
+  <farmers>
+    <farmer farmerId="F001" registrationDate="2024-01-15">
+      <name>Rajesh Kumar</name>
+      <email>rajesh@greenfields.com</email>
+      <phone>+91-942-234-5678</phone>
+      <qualification>Bachelor of Agriculture</qualification>
+      <farmLocation>
+        <region>Tamil Nadu</region>
+        <district>Coimbatore</district>
+        <village>Karamadai</village>
+        <latitude>11.0892</latitude>
+        <longitude>76.9132</longitude>
+      </farmLocation>
+      <farmDetails>
+        <farmName>Green Fields Organic Farm</farmName>
+        <totalArea>25.5</totalArea>
+        <areaUnit>acres</areaUnit>
+        <farmingType>Organic</farmingType>
+        <yearsInFarming>18</yearsInFarming>
+        <certifications>
+          <certification>IFOAM Certified Organic</certification>
+          <certification>NPOP (National Programme For Organic Production)</certification>
+        </certifications>
+      </farmDetails>
+      <specialties>
+        <specialty>Spices</specialty>
+        <specialty>Organic Vegetables</specialty>
+        <specialty>Herbal Products</specialty>
+      </specialties>
+      <membershipTier>Premium</membershipTier>
+      <rating>4.8</rating>
+    </farmer>
+
+    <farmer farmerId="F002" registrationDate="2024-02-20">
+      <name>Priya Deshmukh</name>
+      <email>priya@sundarbiotech.com</email>
+      <phone>+91-988-567-8901</phone>
+      <qualification>Diploma in Horticulture</qualification>
+      <farmLocation>
+        <region>Maharashtra</region>
+        <district>Pune</district>
+        <village>Mulshi</village>
+        <latitude>18.7622</latitude>
+        <longitude>73.4197</longitude>
+      </farmLocation>
+      <farmDetails>
+        <farmName>Sundar Organic Farm</farmName>
+        <totalArea>15.0</totalArea>
+        <areaUnit>acres</areaUnit>
+        <farmingType>Organic</farmingType>
+        <yearsInFarming>12</yearsInFarming>
+        <certifications>
+          <certification>NPOP Certified</certification>
+        </certifications>
+      </farmDetails>
+      <specialties>
+        <specialty>Fruits</specialty>
+        <specialty>Berries</specialty>
+      </specialties>
+      <membershipTier>Gold</membershipTier>
+      <rating>4.6</rating>
+    </farmer>
+
+    <farmer farmerId="F003" registrationDate="2023-11-10">
+      <name>Arjun Singh</name>
+      <email>arjun@krushigrowers.com</email>
+      <phone>+91-976-123-4567</phone>
+      <qualification>B.Tech Agriculture</qualification>
+      <farmLocation>
+        <region>Punjab</region>
+        <district>Jalandhar</district>
+        <village>Bhikhiwind</village>
+        <latitude>31.7886</latitude>
+        <longitude>75.5337</longitude>
+      </farmLocation>
+      <farmDetails>
+        <farmName>Krushi Modern Farm</farmName>
+        <totalArea>35.0</totalArea>
+        <areaUnit>acres</areaUnit>
+        <farmingType>Mixed (Organic &amp; Conventional)</farmingType>
+        <yearsInFarming>22</yearsInFarming>
+        <certifications>
+          <certification>IFOAM Organic (Partial)</certification>
+        </certifications>
+      </farmDetails>
+      <specialties>
+        <specialty>Grains</specialty>
+        <specialty>Dairy</specialty>
+        <specialty>Poultry Products</specialty>
+      </specialties>
+      <membershipTier>Gold</membershipTier>
+      <rating>4.5</rating>
+    </farmer>
+
+    <farmer farmerId="F004" registrationDate="2024-03-05">
+      <name>Sneha Gupta</name>
+      <email>sneha@freshgreens.com</email>
+      <phone>+91-984-345-6789</phone>
+      <qualification>Agriculture Science</qualification>
+      <farmLocation>
+        <region>Karnataka</region>
+        <district>Bengaluru</district>
+        <village>Kanakapura</village>
+        <latitude>12.9352</latitude>
+        <longitude>77.3245</longitude>
+      </farmLocation>
+      <farmDetails>
+        <farmName>Fresh Greens Urban Farm</farmName>
+        <totalArea>5.5</totalArea>
+        <areaUnit>acres</areaUnit>
+        <farmingType>Organic</farmingType>
+        <yearsInFarming>8</yearsInFarming>
+        <certifications>
+          <certification>NPOP Certified</certification>
+          <certification>Local Organic Council</certification>
+        </certifications>
+      </farmDetails>
+      <specialties>
+        <specialty>Leafy Greens</specialty>
+        <specialty>Microgreens</specialty>
+        <specialty>Organic Vegetables</specialty>
+      </specialties>
+      <membershipTier>Silver</membershipTier>
+      <rating>4.7</rating>
+    </farmer>
+  </farmers>
+
+  <!-- ============================================
+       PRODUCT CATEGORIES
+       Categorization system for agricultural products
+       ============================================ -->
+  <categories>
+    <category categoryId="CAT001">
+      <categoryName>Vegetables</categoryName>
+      <description>Fresh organic vegetables</description>
+      <icon>vegetable.svg</icon>
+      <subcategories>
+        <subcategory>Leafy Greens</subcategory>
+        <subcategory>Root Vegetables</subcategory>
+        <subcategory>Cruciferous</subcategory>
+        <subcategory>Legumes</subcategory>
+      </subcategories>
+    </category>
+    <category categoryId="CAT002">
+      <categoryName>Fruits</categoryName>
+      <description>Seasonal fresh fruits</description>
+      <icon>fruit.svg</icon>
+      <subcategories>
+        <subcategory>Berries</subcategory>
+        <subcategory>Citrus</subcategory>
+        <subcategory>Stone Fruits</subcategory>
+      </subcategories>
+    </category>
+    <category categoryId="CAT003">
+      <categoryName>Spices &amp; Herbs</categoryName>
+      <description>Dried spices and fresh herbs</description>
+      <icon>spices.svg</icon>
+      <subcategories>
+        <subcategory>Dried Spices</subcategory>
+        <subcategory>Fresh Herbs</subcategory>
+        <subcategory>Herbal Teas</subcategory>
+      </subcategories>
+    </category>
+    <category categoryId="CAT004">
+      <categoryName>Grains &amp; Pulses</categoryName>
+      <description>Cereals, grains and legumes</description>
+      <icon>grains.svg</icon>
+      <subcategories>
+        <subcategory>Rice Varieties</subcategory>
+        <subcategory>Wheat Products</subcategory>
+        <subcategory>Pulses</subcategory>
+        <subcategory>Millets</subcategory>
+      </subcategories>
+    </category>
+    <category categoryId="CAT005">
+      <categoryName>Dairy &amp; Poultry</categoryName>
+      <description>Animal products from organized farms</description>
+      <icon>dairy.svg</icon>
+      <subcategories>
+        <subcategory>Milk Products</subcategory>
+        <subcategory>Cheese</subcategory>
+        <subcategory>Eggs</subcategory>
+        <subcategory>Poultry Meat</subcategory>
+      </subcategories>
+    </category>
+  </categories>
+
+  <!-- ============================================
+       PRODUCTS
+       Agricultural products offered in the marketplace
+       ============================================ -->
+  <products>
+    <!-- Vegetable Products -->
+    <product productId="P001" categoryId="CAT001" farmerId="F001">
+      <productName>Organic Turmeric Powder</productName>
+      <description>Pure turmeric powder from hand-picked roots, sun-dried and ground</description>
+      <isOrganic>true</isOrganic>
+      <harvestMonth>October</harvestMonth>
+      <harvestYear>2024</harvestYear>
+      <seasonalAvailability>
+        <season>Winter</season>
+        <season>Spring</season>
+        <availabilityPercentage>85</availabilityPercentage>
+      </seasonalAvailability>
+      <packaging>
+        <size>500</size>
+        <unit>grams</unit>
+        <packagingType>Paper Pouch</packagingType>
+      </packaging>
+      <pricing>
+        <basePrice>450</basePrice>
+        <currency>INR</currency>
+        <pricePerUnit>INR/kg</pricePerUnit>
+        <discountPercentage>10</discountPercentage>
+        <finalPrice>405</finalPrice>
+      </pricing>
+      <stockQty>250</stockQty>
+      <stockUnit>packets</stockUnit>
+      <certifications>
+        <cert>NPOP</cert>
+        <cert>IFOAM</cert>
+      </certifications>
+      <shelfLife>
+        <duration>24</duration>
+        <unit>months</unit>
+      </shelfLife>
+      <healthBenefits>
+        <benefit>Anti-inflammatory</benefit>
+        <benefit>Antioxidant Rich</benefit>
+        <benefit>Supports Immunity</benefit>
+      </healthBenefits>
+      <storageInstructions>Keep in cool, dry place away from sunlight</storageInstructions>
+      <rating>4.9</rating>
+      <reviewCount>156</reviewCount>
+    </product>
+
+    <product productId="P002" categoryId="CAT001" farmerId="F004">
+      <productName>Fresh Organic Spinach Bunch</productName>
+      <description>Tender organic spinach leaves, locally grown, pesticide-free</description>
+      <isOrganic>true</isOrganic>
+      <harvestMonth>May</harvestMonth>
+      <harvestYear>2026</harvestYear>
+      <seasonalAvailability>
+        <season>Spring</season>
+        <season>Winter</season>
+        <availabilityPercentage>95</availabilityPercentage>
+      </seasonalAvailability>
+      <packaging>
+        <size>500</size>
+        <unit>grams</unit>
+        <packagingType>Organic Pouch</packagingType>
+      </packaging>
+      <pricing>
+        <basePrice>120</basePrice>
+        <currency>INR</currency>
+        <pricePerUnit>INR/bunch</pricePerUnit>
+        <discountPercentage>0</discountPercentage>
+        <finalPrice>120</finalPrice>
+      </pricing>
+      <stockQty>180</stockQty>
+      <stockUnit>bunches</stockUnit>
+      <certifications>
+        <cert>NPOP</cert>
+        <cert>Local Organic Council</cert>
+      </certifications>
+      <shelfLife>
+        <duration>5</duration>
+        <unit>days</unit>
+      </shelfLife>
+      <healthBenefits>
+        <benefit>Iron Rich</benefit>
+        <benefit>Calcium Source</benefit>
+        <benefit>Vitamin K</benefit>
+      </healthBenefits>
+      <harvestTiming>Picked fresh daily</harvestTiming>
+      <rating>4.8</rating>
+      <reviewCount>89</reviewCount>
+    </product>
+
+    <!-- Fruit Products -->
+    <product productId="P003" categoryId="CAT002" farmerId="F002">
+      <productName>Organic Mixed Berries Box</productName>
+      <description>Farm-fresh mix of strawberries, blueberries, and raspberries</description>
+      <isOrganic>true</isOrganic>
+      <harvestMonth>May</harvestMonth>
+      <harvestYear>2026</harvestYear>
+      <seasonalAvailability>
+        <season>Spring</season>
+        <season>Summer</season>
+        <availabilityPercentage>70</availabilityPercentage>
+      </seasonalAvailability>
+      <packaging>
+        <size>1</size>
+        <unit>kg</unit>
+        <packagingType>Refrigerated Box</packagingType>
+      </packaging>
+      <pricing>
+        <basePrice>550</basePrice>
+        <currency>INR</currency>
+        <pricePerUnit>INR/kg</pricePerUnit>
+        <discountPercentage>5</discountPercentage>
+        <finalPrice>522.50</finalPrice>
+      </pricing>
+      <stockQty>45</stockQty>
+      <stockUnit>boxes</stockUnit>
+      <certifications>
+        <cert>NPOP</cert>
+      </certifications>
+      <shelfLife>
+        <duration>3</duration>
+        <unit>days</unit>
+      </shelfLife>
+      <nutrientInfo>
+        <nutrient>Vitamins C</nutrient>
+        <nutrient>Antioxidants</nutrient>
+        <nutrient>Fiber</nutrient>
+      </nutrientInfo>
+      <specialNote>Cold chain maintained from farm to doorstep</specialNote>
+      <rating>4.7</rating>
+      <reviewCount>234</reviewCount>
+    </product>
+
+    <!-- Grain Products -->
+    <product productId="P004" categoryId="CAT004" farmerId="F003">
+      <productName>Basmati Rice Premium Grade</productName>
+      <description>Long grain basmati rice, hand-selected and aged for perfect aroma</description>
+      <isOrganic>false</isOrganic>
+      <harvestMonth>September</harvestMonth>
+      <harvestYear>2024</harvestYear>
+      <seasonalAvailability>
+        <season>Autumn</season>
+        <season>Winter</season>
+        <season>Spring</season>
+        <availabilityPercentage>100</availabilityPercentage>
+      </seasonalAvailability>
+      <packaging>
+        <size>5</size>
+        <unit>kg</unit>
+        <packagingType>Premium Jute Bag</packagingType>
+      </packaging>
+      <pricing>
+        <basePrice>6500</basePrice>
+        <currency>INR</currency>
+        <pricePerUnit>INR/5kg</pricePerUnit>
+        <discountPercentage>8</discountPercentage>
+        <finalPrice>5980</finalPrice>
+      </pricing>
+      <stockQty>500</stockQty>
+      <stockUnit>bags</stockUnit>
+      <certifications>
+        <cert>ISO 9001</cert>
+        <cert>Food Safety Grade</cert>
+      </certifications>
+      <shelfLife>
+        <duration>18</duration>
+        <unit>months</unit>
+      </shelfLife>
+      <qualityGrade>A1</qualityGrade>
+      <brokenPercentage>1.5</brokenPercentage>
+      <rating>4.6</rating>
+      <reviewCount>512</reviewCount>
+    </product>
+
+    <product productId="P005" categoryId="CAT003" farmerId="F001">
+      <productName>Black Cardamom Whole</productName>
+      <description>Large black cardamom pods with intense aromatic flavor</description>
+      <isOrganic>true</isOrganic>
+      <harvestMonth>November</harvestMonth>
+      <harvestYear>2024</harvestYear>
+      <seasonalAvailability>
+        <season>Winter</season>
+        <season>Spring</season>
+        <availabilityPercentage>60</availabilityPercentage>
+      </seasonalAvailability>
+      <packaging>
+        <size>100</size>
+        <unit>grams</unit>
+        <packagingType>Glass Container</packagingType>
+      </packaging>
+      <pricing>
+        <basePrice>320</basePrice>
+        <currency>INR</currency>
+        <pricePerUnit>INR/100g</pricePerUnit>
+        <discountPercentage>15</discountPercentage>
+        <finalPrice>272</finalPrice>
+      </pricing>
+      <stockQty>120</stockQty>
+      <stockUnit>containers</stockUnit>
+      <certifications>
+        <cert>NPOP</cert>
+        <cert>IFOAM</cert>
+      </certifications>
+      <shelfLife>
+        <duration>36</duration>
+        <unit>months</unit>
+      </shelfLife>
+      <aroma>Intense and smoky</aroma>
+      <culinaryUse>Whole spice, dry roast before use</culinaryUse>
+      <rating>4.8</rating>
+      <reviewCount>78</reviewCount>
+    </product>
+
+    <product productId="P006" categoryId="CAT005" farmerId="F003">
+      <productName>Farm Fresh Chicken Eggs - Brown</productName>
+      <description>Free-range chicken eggs from farm birds, no antibiotics or growth hormones</description>
+      <isOrganic>true</isOrganic>
+      <harvestMonth>Current</harvestMonth>
+      <harvestYear>2026</harvestYear>
+      <seasonalAvailability>
+        <season>Spring</season>
+        <season>Summer</season>
+        <season>Autumn</season>
+        <season>Winter</season>
+        <availabilityPercentage>99</availabilityPercentage>
+      </seasonalAvailability>
+      <packaging>
+        <size>12</size>
+        <unit>pieces</unit>
+        <packagingType>Recycled Cardboard Tray</packagingType>
+      </packaging>
+      <pricing>
+        <basePrice>90</basePrice>
+        <currency>INR</currency>
+        <pricePerUnit>INR/dozen</pricePerUnit>
+        <discountPercentage>0</discountPercentage>
+        <finalPrice>90</finalPrice>
+      </pricing>
+      <stockQty>800</stockQty>
+      <stockUnit>dozens</stockUnit>
+      <certifications>
+        <cert>Free Range Certified</cert>
+      </certifications>
+      <shelfLife>
+        <duration>21</duration>
+        <unit>days</unit>
+      </shelfLife>
+      <birdType>Desi Bird Breed</birdType>
+      <feedType>Corn and natural grain feed</feedType>
+      <rating>4.9</rating>
+      <reviewCount>467</reviewCount>
+    </product>
+  </products>
+
+  <!-- ============================================
+       CUSTOMER ORDERS
+       Records of customer purchases
+       ============================================ -->
+  <orders>
+    <order orderId="ORD001" farmerId="F001">
+      <customerName>Anil Sharma</customerName>
+      <customerEmail>anil.sharma@email.com</customerEmail>
+      <customerPhone>+91-900-111-2222</customerPhone>
+      <orderDate>2026-05-15</orderDate>
+      <orderTime>14:30:00</orderTime>
+      <orderStatus>Delivered</orderStatus>
+      <orderItems>
+        <item itemNumber="1">
+          <productId>P001</productId>
+          <productName>Organic Turmeric Powder</productName>
+          <quantity>2</quantity>
+          <unit>packets</unit>
+          <unitPrice>405</unitPrice>
+          <itemTotal>810</itemTotal>
+        </item>
+        <item itemNumber="2">
+          <productId>P005</productId>
+          <productName>Black Cardamom Whole</productName>
+          <quantity>1</quantity>
+          <unit>containers</unit>
+          <unitPrice>272</unitPrice>
+          <itemTotal>272</itemTotal>
+        </item>
+      </orderItems>
+      <subtotal>1082</subtotal>
+      <taxAmount>163</taxAmount>
+      <deliveryCharge>50</deliveryCharge>
+      <totalAmount>1295</totalAmount>
+      <paymentMethod>Credit Card</paymentMethod>
+      <paymentStatus>Completed</paymentStatus>
+      <rating>5</rating>
+    </order>
+
+    <order orderId="ORD002" farmerId="F004">
+      <customerName>Priya Singh</customerName>
+      <customerEmail>priya.singh@email.com</customerEmail>
+      <customerPhone>+91-901-222-3333</customerPhone>
+      <orderDate>2026-05-20</orderDate>
+      <orderTime>09:15:00</orderTime>
+      <orderStatus>Dispatched</orderStatus>
+      <orderItems>
+        <item itemNumber="1">
+          <productId>P002</productId>
+          <productName>Fresh Organic Spinach Bunch</productName>
+          <quantity>3</quantity>
+          <unit>bunches</unit>
+          <unitPrice>120</unitPrice>
+          <itemTotal>360</itemTotal>
+        </item>
+      </orderItems>
+      <subtotal>360</subtotal>
+      <taxAmount>54</taxAmount>
+      <deliveryCharge>40</deliveryCharge>
+      <totalAmount>454</totalAmount>
+      <paymentMethod>UPI</paymentMethod>
+      <paymentStatus>Completed</paymentStatus>
+      <estimatedDelivery>2026-05-22</estimatedDelivery>
+    </order>
+
+    <order orderId="ORD003" farmerId="F002">
+      <customerName>Raj Kumar</customerName>
+      <customerEmail>raj.k@email.com</customerEmail>
+      <customerPhone>+91-902-333-4444</customerPhone>
+      <orderDate>2026-05-18</orderDate>
+      <orderTime>18:45:00</orderTime>
+      <orderStatus>Delivered</orderStatus>
+      <orderItems>
+        <item itemNumber="1">
+          <productId>P003</productId>
+          <productName>Organic Mixed Berries Box</productName>
+          <quantity>2</quantity>
+          <unit>boxes</unit>
+          <unitPrice>522.50</unitPrice>
+          <itemTotal>1045</itemTotal>
+        </item>
+      </orderItems>
+      <subtotal>1045</subtotal>
+      <taxAmount>157</taxAmount>
+      <deliveryCharge>75</deliveryCharge>
+      <totalAmount>1277</totalAmount>
+      <paymentMethod>Debit Card</paymentMethod>
+      <paymentStatus>Completed</paymentStatus>
+      <rating>5</rating>
+      <reviewComment>Fresh berries delivered in perfect condition!</reviewComment>
+    </order>
+
+    <order orderId="ORD004" farmerId="F003">
+      <customerName>Meera Gupta</customerName>
+      <customerEmail>meera.g@email.com</customerEmail>
+      <customerPhone>+91-903-444-5555</customerPhone>
+      <orderDate>2026-05-17</orderDate>
+      <orderTime>10:20:00</orderTime>
+      <orderStatus>Processing</orderStatus>
+      <orderItems>
+        <item itemNumber="1">
+          <productId>P004</productId>
+          <productName>Basmati Rice Premium Grade</productName>
+          <quantity>1</quantity>
+          <unit>bags</unit>
+          <unitPrice>5980</unitPrice>
+          <itemTotal>5980</itemTotal>
+        </item>
+        <item itemNumber="2">
+          <productId>P006</productId>
+          <productName>Farm Fresh Chicken Eggs - Brown</productName>
+          <quantity>4</quantity>
+          <unit>dozens</unit>
+          <unitPrice>90</unitPrice>
+          <itemTotal>360</itemTotal>
+        </item>
+      </orderItems>
+      <subtotal>6340</subtotal>
+      <taxAmount>951</taxAmount>
+      <deliveryCharge>100</deliveryCharge>
+      <totalAmount>7391</totalAmount>
+      <paymentMethod>Net Banking</paymentMethod>
+      <paymentStatus>Processed</paymentStatus>
+    </order>
+  </orders>
+
+  <!-- ============================================
+       DELIVERY INFORMATION
+       Shipping and delivery tracking data
+       ============================================ -->
+  <deliveries>
+    <delivery deliveryId="DEL001" orderId="ORD001">
+      <trackingNumber>FM-2026-05-15-001</trackingNumber>
+      <deliveryPartner>FreshDeliver Express</deliveryPartner>
+      <shipmentDate>2026-05-15</shipmentDate>
+      <actualDeliveryDate>2026-05-17</actualDeliveryDate>
+      <estimatedDeliveryDate>2026-05-17</estimatedDeliveryDate>
+      <deliveryStatus>Delivered</deliveryStatus>
+      <deliveryAddress>
+        <street>123 Main Street, Apartment 5B</street>
+        <city>Chennai</city>
+        <state>Tamil Nadu</state>
+        <postalCode>600001</postalCode>
+        <country>India</country>
+      </deliveryAddress>
+      <signedBy>Anil Sharma</signedBy>
+      <deliveryNotes>Item placed at door as requested</deliveryNotes>
+      <temperature>
+        <min>15</min>
+        <max>18</max>
+        <unit>Celsius</unit>
+        <monitored>true</monitored>
+      </temperature>
+    </delivery>
+
+    <delivery deliveryId="DEL002" orderId="ORD002">
+      <trackingNumber>FM-2026-05-20-002</trackingNumber>
+      <deliveryPartner>GreenLogistics</deliveryPartner>
+      <shipmentDate>2026-05-21</shipmentDate>
+      <estimatedDeliveryDate>2026-05-22</estimatedDeliveryDate>
+      <deliveryStatus>In Transit</deliveryStatus>
+      <currentLocation>Distribution Center, Bangalore</currentLocation>
+      <deliveryAddress>
+        <street>456 Park Avenue</street>
+        <city>Bangalore</city>
+        <state>Karnataka</state>
+        <postalCode>560001</postalCode>
+        <country>India</country>
+      </deliveryAddress>
+      <temperature>
+        <min>12</min>
+        <max>15</max>
+        <unit>Celsius</unit>
+        <monitored>true</monitored>
+      </temperature>
+      <lastUpdate>2026-05-21 16:30:00</lastUpdate>
+    </delivery>
+
+    <delivery deliveryId="DEL003" orderId="ORD003">
+      <trackingNumber>FM-2026-05-18-003</trackingNumber>
+      <deliveryPartner>FreshDeliver Express</deliveryPartner>
+      <shipmentDate>2026-05-18</shipmentDate>
+      <actualDeliveryDate>2026-05-19</actualDeliveryDate>
+      <estimatedDeliveryDate>2026-05-19</estimatedDeliveryDate>
+      <deliveryStatus>Delivered</deliveryStatus>
+      <deliveryAddress>
+        <street>789 Garden Lane</street>
+        <city>Pune</city>
+        <state>Maharashtra</state>
+        <postalCode>411001</postalCode>
+        <country>India</country>
+      </deliveryAddress>
+      <signedBy>Raj Kumar</signedBy>
+      <deliveryNotes>Recipient satisfied with freshness of product</deliveryNotes>
+      <temperature>
+        <min>14</min>
+        <max>16</max>
+        <unit>Celsius</unit>
+        <monitored>true</monitored>
+      </temperature>
+    </delivery>
+
+    <delivery deliveryId="DEL004" orderId="ORD004">
+      <trackingNumber>FM-2026-05-17-004</trackingNumber>
+      <deliveryPartner>ExpressAgriculture</deliveryPartner>
+      <shipmentDate>2026-05-22</shipmentDate>
+      <estimatedDeliveryDate>2026-05-24</estimatedDeliveryDate>
+      <deliveryStatus>Ready for Dispatch</deliveryStatus>
+      <deliveryAddress>
+        <street>321 Farm Road</street>
+        <city>Nashik</city>
+        <state>Maharashtra</state>
+        <postalCode>422001</postalCode>
+        <country>India</country>
+      </deliveryAddress>
+      <temperature>
+        <min>16</min>
+        <max>20</max>
+        <unit>Celsius</unit>
+        <monitored>true</monitored>
+      </temperature>
+      <specialHandling>Fragile - Handle with care</specialHandling>
+    </delivery>
+  </deliveries>
+
+</farmerMarketplace>
